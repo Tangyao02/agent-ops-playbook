@@ -1,0 +1,7 @@
+# Shared skills pointer
+
+- The shared skills source for all agents on this machine is `D:\SharedSkills`; see `D:\SharedSkills\README.md` for the index.
+- Agent skill directories (for example `.agents`, `.claude`, `.codex`, `.gemini`, `.cursor`) link to the shared library via junctions or symlinks.
+- Add or edit a shared skill only in `D:\SharedSkills`. Do not keep divergent copies in individual agent directories.
+- After adding a skill, run `D:\SharedSkills\link-skill.ps1 -Name <skill-name>` to link it everywhere.
+- For machine-to-machine moves, use the `cross-machine-sync` skill with `sync`, `sync <object>`, or `sync <object> to <machine>`.

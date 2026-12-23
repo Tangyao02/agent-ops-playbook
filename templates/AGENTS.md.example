@@ -1,0 +1,49 @@
+# AGENTS.md — local agent roles and guardrails (template)
+
+> Copy this file to `<home>\AGENTS.md` and to the global instruction file of each agent you use (for example `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md`).
+> Replace every `<placeholder>`. Back up before editing:
+> `Copy-Item AGENTS.md AGENTS.md.bak-$(Get-Date -Format yyyyMMdd-HHmm)`
+
+## 1. Roles
+
+| Role | Where it runs | Responsibility |
+|---|---|---|
+| Human owner | Phone / desktop / tablet | Gives the request and makes final decisions |
+| Entry agent | Chat surface | Turns the request into a clear brief and relays results |
+| Execution agent | Local CLI / worker | Runs the work and returns evidence: result, status, metrics, pending items |
+
+Operating principle: start from facts, verify with evidence, and state limitations honestly.
+
+## 2. Machine map (replace with your own)
+
+| Machine | Role | Paths |
+|---|---|---|
+| `main-pc` | Controller / skills source | `D:\SharedSkills`; `<agent-config-dirs>` |
+| `node-a` / `node-b` | Compute workers (ephemeral) | `G:\SharedSkills`; `G:\Tools` |
+| `vm` | Linux coordinator / archive | `~/.agents/skills`; `~/work/verify_run` |
+| `tablet` | Portable backup | `/sdcard/Download/Backup` |
+
+- Shared skills source: `D:\SharedSkills` (index in its `README.md`). Agent directories link to it with `scripts\link-skill.ps1`.
+- New or reset machine: run the `cross-machine-sync` procedure.
+- On-demand sync: say `sync <object> [to <machine>]`; only the named object is touched.
+
+## 3. Guardrails
+
+1. Pause for human confirmation before payments, deletions, sending messages, final purchases, or changes to a primary device's home screen.
+2. Stop and ask a human when a login wall, CAPTCHA, or risk-control check appears.
+3. Never claim "done" without evidence: status output, file hash, version check, or screenshot.
+4. Never place tokens, API keys, cookies, or login state in a shared library or plain-text Markdown file.
+5. State what was not done, what cannot be done, and what remains risky. Do not disguise failure as a conclusion.
+6. Keep large files and caches off small system disks; put outputs on a data disk.
+7. Save a copy off any ephemeral machine; verify the copy's checksum before delivery.
+
+## 4. Reporting format
+
+- Conclusion first; use bullets and concrete numbers (file count, dimensions, thresholds, first 8 characters of a checksum).
+- Production deliveries must pass their quality gate, an independent check, and a manifest with checksums.
+- For long tasks, write to disk after each stage and report progress with evidence.
+- Before delivery, confirm that at least one off-machine copy is complete and that checksums match.
+
+## 5. Delivery loop
+
+Lock request → decompose → research → parallelize → check environment and permissions → report by stage → review and rework → close out with package, manifest, checksums, and lessons learned.
