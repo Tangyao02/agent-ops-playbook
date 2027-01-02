@@ -28,11 +28,17 @@ agent-ops-playbook/
 │   ├── 02-system-blueprint.md        # Four-layer operating model
 │   └── 03-open-source-checklist.md   # Safe public-release checklist
 ├── skills/
-│   └── cross-machine-sync/           # Installable agent skill
+│   ├── cross-machine-sync/           # Installable agent skill
+│   │   ├── SKILL.md
+│   │   └── references/
+│   │       ├── sync-sop.md
+│   │       └── sync-command-reference.md
+│   └── xianbao-agent/                # Daily deal-scout rule set (Chinese)
 │       ├── SKILL.md
+│       ├── README.md
 │       └── references/
-│           ├── sync-sop.md
-│           └── sync-command-reference.md
+│           ├── account-profile.template.md
+│           └── grill-me-alignment.md
 ├── templates/
 │   ├── AGENTS.md.example             # Minimal agent roles and guardrails
 │   └── global-pointer.AGENTS.md.example
@@ -95,6 +101,10 @@ The exact rubric and thresholds depend on the domain; the pattern is what transf
 | "only sync X" | Narrowest possible execution |
 
 Guardrails: lock the object, lock the target, read before write, back up before overwriting, and return a fixed three-line receipt. See [`skills/cross-machine-sync/SKILL.md`](skills/cross-machine-sync/SKILL.md).
+
+### 5. Daily deal-scout (`xianbao-agent`)
+
+A scheduled rule set that collects public welfare/deal announcements with Python, verifies them against official sources, pushes a short daily briefing three times a day, auto-takes part in eligible offers, and uses a `/grill-me` Q&A script to align the deployer's account profile before the first run. See [`skills/xianbao-agent/README.md`](skills/xianbao-agent/README.md).
 
 ## Quick start
 

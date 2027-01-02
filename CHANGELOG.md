@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.2.0 — 2027-01-02
+
+- New skill: `skills/xianbao-agent/` — daily deal-scout ("线报") rule set: Python collection, verification, 3×/day briefing, auto-participation in eligible offers, taofai.com watch list, overseas platforms (via proxy machine), nationwide niche-domain coverage, high-margin callouts.
+- `skills/xianbao-agent/references/account-profile.template.md` — deployer account profile template.
+- `skills/xianbao-agent/references/grill-me-alignment.md` — /grill-me style Q&A alignment script (≤4 questions per round) to fill and validate the profile before the first run.
+
 ## v1.1.0 — 2026-12-29
 
 - Documentation cleanup for public release: repository now contains generic methodology only.
